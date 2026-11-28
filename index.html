@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahesh Kumar - Front-End Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #354467;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #169fd9;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-card {
+            background: #334155;
+            color: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #38bdf8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card h3 {
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background-color: #0f172a;
+            color: #38bdf8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <!-- Yahan aapki photo show hogi (Aapki photo ka naam profile.jpg hona chahiye) -->
+        <img src="profile.jpg" alt="Mahesh Kumar" class="profile-img" onerror="this.style.display='none'">
+        <h1>Mahesh Kumar s/o Narayan lal </h1>
+        <p>Aspiring Front-End Developer & State-Level Volleyball Player</p>
+        <div class="contact-info">
+            <span>📍 Mada, Pali, Rajasthan</span>
+            <span>📱 +91 9660435801</span><br>
+            <span>
+                SDS Badamia College Of Professional Studies Varkana</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2>Career Objective</h2>
+            <p>"Motivated Commerce graduate with foundational skills in C Programming, Java, HTML, and CSS. Eager to
+                secure an entry-level technical role where I can apply my coding knowledge and problem-solving skills to
+                build impactful technology solutions while continuously learning."</p>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div>
+                        <h3>Food Website (Odoo)</h3>
+                        <p>A fully functional online food business platform built with modern web tools and layout
+                            design.</p>
+                    </div>
+                    <a href="https://food356.odoo.com/" target="_blank" class="btn">View Live Project</a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div>
+                        <h3>Dice Cricket Game</h3>
+                        <p>Developed an interactive Dice Cricket game with AI assistance[cite: 1], focusing on game
+                            logic and user interaction.</p>
+                    </div>
+                    <a href="https://share.aippy.ai/p/xkal" class="btn">View Project</a>
+                </div>
+            </div>
+            <section>
+                <h2></h2>
+                <div class="projects-grid">
+                    <!-- Project 1: Amazon -->
+                    <div class="project-card">
+                        <div>
+                            <h3>Amazon Project</h3>
+                            <p>A front-end clone/project inspired by Amazon, focusing on UI layout, product grids, and
+                                modern styling.</p>
+                        </div>
+                        <!-- Yahan apna GitHub ya live link daal sakte hain -->
+                        <a href="file:///c%3A/Users/HP/OneDrive/Documents/GitHub/Simple-HC/project.html" target="_blank"
+                            class="btn">View Project</a>
+                    </div>
+            </section>
+
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">HTML5</div>
+                    <div class="skill-card">CSS3</div>
+                    <div class="skill-card">C Programming</div>
+                    <div class="skill-card">Java (Basics)</div>
+                    <div class="skill-card">MS Office</div>
+                    <div class="skill-card">RS-CIT</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Certifications</h2>
+                <ul>
+                    <li><strong>Basics of Java Programming</strong> - CodeHelp (Love Babbar) | Oct 2026</li>
+                    <li><strong>RS-CIT Certification</strong></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Education</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Qualification</th>
+                            <th>Board</th>
+                            <th>Year</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>12th (Commerce)</td>
+                            <td>RBSE</td>
+                            <td>2026</td>
+                            <td>72.60%</td>
+                        </tr>
+                        <tr>
+                            <td>10th</td>
+                            <td>RBSE</td>
+                            <td>2024</td>
+                            <td>69.67%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Achievements & Interests</h2>
+                <p>🏆 <strong>State-Level Volleyball Player:</strong> Represented at the state level, showcasing strong
+                    teamwork, leadership, and dedication.</p>
+            </section>
+
+    </div>
+
+    <footer>
+        <p style="color: white;">© 2026 Mahesh Kumar. Built with passion for Front-End Development.</p>
+    </footer>
+
+
+
+</body>
+
+</html>
