@@ -1,573 +1,763 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mahesh Kumar - Front-End Developer Portfolio</title>
+    <title>Mahesh Kumar | Front-End Developer</title>
 
     <style>
-
-        /* ===== BASIC CSS ===== */
+        /* ===== ROOT & RESET ===== */
+        :root {
+            --bg: #080808;
+            --surface: #111111;
+            --card: #181818;
+            --gold: #d4af37;
+            --gold-light: #f5d76e;
+            --text: #f5f5f5;
+            --muted: #aaaaaa;
+            --border: rgba(212, 175, 55, 0.25);
+        }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
         }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 85px;
         }
 
         body {
-            background-color: #354467;
-            color: #f8fafc;
-            line-height: 1.6;
-            width: 100%;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
             overflow-x: hidden;
         }
 
-        /* ===== HEADER ===== */
-
-        header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            padding: 50px 20px;
-            text-align: center;
-            border-bottom: 2px solid #38bdf8;
-        }
-
-        .profile-img {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #38bdf8;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 10px rgba(56,189,248,0.3);
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            color: #38bdf8;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            margin-bottom: 15px;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            font-size: 0.95rem;
-            color: #cbd5e1;
-        }
-
-        /* ===== MAIN CONTAINER ===== */
-
-        .container {
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        section {
-            margin-bottom: 40px;
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            color: #38bdf8;
-            border-bottom: 2px solid #334155;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
-            font-size: 1.6rem;
-        }
-
-        /* ===== SKILLS ===== */
-
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill-card {
-            background: #334155;
-            color: #f8fafc;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        /* ===== PROJECTS ===== */
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .project-card {
-            background: #0f172a;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #38bdf8;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 15px;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .project-card h3 {
-            color: #f8fafc;
-            margin-bottom: 8px;
-        }
-
-        .project-card p {
-            color: #94a3b8;
-            font-size: 0.95rem;
-        }
-
-        /* ===== BUTTON ===== */
-
-        .btn {
-            display: inline-block;
-            background: #38bdf8;
-            color: #0f172a;
-            padding: 10px 16px;
-            border-radius: 6px;
+        a {
+            color: inherit;
             text-decoration: none;
-            font-weight: bold;
-            text-align: center;
-            transition: 0.3s;
         }
 
-        .btn:hover {
-            background: #0284c7;
+        /* ===== NAVBAR ===== */
+        nav {
+            width: 100%;
+            padding: 16px 8%;
+            background: rgba(8, 8, 8, 0.95);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .logo span {
             color: white;
         }
 
-        /* ===== EDUCATION TABLE ===== */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
 
-        .table-wrapper {
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 570px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 70px;
+            background:
+                radial-gradient(circle at 80% 40%,
+                rgba(212,175,55,0.12), transparent 35%),
+                linear-gradient(135deg, #080808, #17130a);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 7px 17px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero h2 {
+            font-size: 1.4rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 580px;
+            margin-bottom: 28px;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--gold);
+            padding: 7px;
+            background: #17130a;
+            box-shadow: 0 0 45px rgba(212,175,55,0.22);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--gold);
+            color: #080808;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            font-weight: 700;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #080808;
+        }
+
+        /* ===== COMMON SECTION ===== */
+        .container {
             width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title p {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-top: 7px;
+        }
+
+        .section-title h2 span {
+            color: var(--gold);
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .about-card p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            transition: 0.3s;
+            min-height: 240px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 30px rgba(212,175,55,0.12);
+        }
+
+        .project-number {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .project-card .btn {
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: #201c10;
+            color: var(--gold-light);
+            border: 1px solid var(--border);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            background: var(--gold);
+            color: #080808;
+            transform: translateY(-4px);
+        }
+
+        /* ===== CERTIFICATIONS ===== */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .cert-card h3 {
+            color: var(--gold);
+            margin-bottom: 7px;
+        }
+
+        .cert-card p {
+            color: var(--muted);
+        }
+
+        /* ===== EDUCATION ===== */
+        .table-wrapper {
             overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
         }
 
         table {
             width: 100%;
-            min-width: 450px;
+            min-width: 550px;
             border-collapse: collapse;
-            margin-top: 10px;
+            background: var(--surface);
         }
 
         th, td {
+            padding: 16px;
             text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--border);
         }
 
         th {
-            background-color: #0f172a;
-            color: #38bdf8;
+            background: #241d0b;
+            color: var(--gold);
         }
 
-        /* ===== CERTIFICATIONS ===== */
-
-        section ul {
-            padding-left: 22px;
+        td {
+            color: var(--muted);
         }
 
-        section li {
+        tbody tr:hover {
+            background: #1d1a12;
+        }
+
+        /* ===== ACHIEVEMENTS ===== */
+        .achievement-card {
+            background: linear-gradient(135deg, #1b170b, #111111);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .achievement-card .trophy {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .achievement-card h3 {
+            color: var(--gold);
             margin-bottom: 10px;
         }
 
-        /* ===== FOOTER ===== */
+        .achievement-card p {
+            color: var(--muted);
+        }
 
+        /* ===== CONTACT ===== */
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .email-link {
+            display: inline-block;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ===== FOOTER ===== */
         footer {
             text-align: center;
-            padding: 20px;
-            color: #cbd5e1;
-            background: #0f172a;
+            padding: 28px 15px;
+            background: #050505;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            color: var(--muted);
             font-size: 0.9rem;
         }
 
-        /* =================================
-           TABLET RESPONSIVE DESIGN
-        ================================= */
-
-        @media screen and (max-width: 768px) {
-
-            header {
-                padding: 35px 15px;
-            }
-
-            header h1 {
-                font-size: 2.2rem;
-            }
-
-            .container {
-                padding: 25px 15px;
-            }
-
-            section {
-                padding: 22px;
-                margin-bottom: 25px;
-            }
-
-            .projects-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 15px;
-            }
-
-            .contact-info {
-                gap: 12px;
-            }
-
+        footer span {
+            color: var(--gold);
         }
 
-        /* =================================
-           MOBILE RESPONSIVE DESIGN
-        ================================= */
-
-        @media screen and (max-width: 480px) {
-
-            header {
-                padding: 30px 15px;
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 900px) {
+            .hero {
+                gap: 35px;
             }
 
             .profile-img {
-                width: 110px;
-                height: 110px;
-            }
-
-            header h1 {
-                font-size: 1.65rem;
-                overflow-wrap: anywhere;
-            }
-
-            header p {
-                font-size: 0.95rem;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                align-items: center;
-                gap: 8px;
-                font-size: 0.85rem;
-            }
-
-            .container {
-                padding: 20px 12px;
-            }
-
-            section {
-                padding: 18px 14px;
-                border-radius: 9px;
-            }
-
-            h2 {
-                font-size: 1.3rem;
+                width: 210px;
+                height: 210px;
             }
 
             .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 10px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 20px;
+                gap: 25px;
+            }
+
+            .profile-img {
+                width: 175px;
+                height: 175px;
+            }
+
+            .hero h2 {
+                font-size: 1.15rem;
+            }
+
+            .hero p {
+                font-size: 0.93rem;
+            }
+
+            .btn-outline {
+                margin: 10px 0 0;
+            }
+
+            .container {
+                padding: 55px 17px;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .projects-grid,
+            .cert-list {
                 grid-template-columns: 1fr;
             }
 
-            .project-card {
+            .about-card,
+            .skills-box {
+                padding: 23px 17px;
+            }
+
+            .contact-card {
+                padding: 30px 17px;
+            }
+
+            .contact-card .btn {
                 width: 100%;
-                padding: 18px;
             }
-
-            .btn {
-                width: 100%;
-                padding: 11px;
-            }
-
-            .skills-grid {
-                gap: 8px;
-            }
-
-            .skill-card {
-                font-size: 13px;
-                padding: 7px 12px;
-            }
-
-            footer {
-                padding: 18px 12px;
-                font-size: 0.8rem;
-            }
-
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- ===== HEADER ===== -->
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <a href="#home" class="logo">Mahesh<span>.</span></a>
 
-    <header>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-        <img src="profile.jpg"
-             alt="Mahesh Kumar"
-             class="profile-img">
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="home">
 
-        <h1>Mahesh Kumar</h1>
+        <div class="hero-content">
+            <span class="hero-tag">WELCOME TO MY PORTFOLIO</span>
 
-        <p>Aspiring Front-End Developer & State-Level Volleyball Player</p>
+            <h1>Hi, I'm <span>Mahesh Kumar</span></h1>
 
-        <div class="contact-info">
+            <h2>Aspiring Front-End Developer</h2>
 
-            <span>📍 Pali, Rajasthan</span>
+            <p>
+                Motivated BCA student passionate about creating
+                modern, responsive and user-friendly websites.
+                I enjoy learning new technologies and building
+                creative web projects.
+            </p>
 
-            <span>📧 your-email@example.com</span>
+            <a href="#projects" class="btn">Explore My Work</a>
 
-            <span>SDS Badamia College Of Professional Studies Varkana</span>
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+        </div>
 
+        <div class="hero-image">
+            <img src="lo.jpeg"
+                 alt="Mahesh Kumar Profile Photo"
+                 class="profile-img">
         </div>
 
     </header>
 
+    <main>
 
-    <div class="container">
+        <!-- ===== ABOUT ===== -->
+        <section class="container" id="about">
 
-        <!-- ===== CAREER OBJECTIVE ===== -->
+            <div class="section-title">
+                <p>GET TO KNOW ME</p>
+                <h2>About <span>Me</span></h2>
+            </div>
 
-        <section>
-
-            <h2>Career Objective</h2>
-
-            <p>
-                Motivated BCA student with foundational skills in
-                HTML, CSS, C Programming and Java.
-                Eager to secure an entry-level technical opportunity
-                where I can apply my coding knowledge and
-                problem-solving skills to build impactful
-                technology solutions while continuously learning.
-            </p>
+            <div class="about-card">
+                <p>
+                    I am a BCA student at SDS Badamia College Of
+                    Professional Studies, Varkana. I have foundational
+                    knowledge of HTML, CSS, C Programming and Java.
+                    My goal is to grow as a Front-End Developer and
+                    build useful digital experiences through continuous
+                    learning and practical projects.
+                </p>
+            </div>
 
         </section>
 
-
         <!-- ===== PROJECTS ===== -->
+        <section class="container" id="projects">
 
-        <section>
-
-            <h2>My Projects</h2>
+            <div class="section-title">
+                <p>MY RECENT WORK</p>
+                <h2>My <span>Projects</span></h2>
+            </div>
 
             <div class="projects-grid">
 
-                <!-- Food Website -->
-
-                <div class="project-card">
-
+                <article class="project-card">
                     <div>
+                        <span class="project-number">PROJECT 01</span>
                         <h3>Food Website (Odoo)</h3>
-
                         <p>
                             A food business platform featuring
-                            different food categories and
-                            modern website design.
+                            different food categories and modern
+                            website design.
                         </p>
                     </div>
-
                     <a href="https://food356.odoo.com/"
                        target="_blank"
-                       class="btn">
-                        View Live Project
-                    </a>
+                       rel="noopener noreferrer"
+                       class="btn">View Live Project</a>
+                </article>
 
-                </div>
-
-
-                <!-- Dice Cricket -->
-
-                <div class="project-card">
-
+                <article class="project-card">
                     <div>
+                        <span class="project-number">PROJECT 02</span>
                         <h3>Dice Cricket Game</h3>
-
                         <p>
                             An interactive Dice Cricket game
                             focusing on game logic and
                             user interaction.
                         </p>
                     </div>
-
                     <a href="https://share.aippy.ai/p/xkal"
                        target="_blank"
-                       class="btn">
-                        View Project
-                    </a>
+                       rel="noopener noreferrer"
+                       class="btn">View Project</a>
+                </article>
 
-                </div>
-
-
-                <!-- Amazon -->
-
-                <div class="project-card">
-
+                <article class="project-card">
                     <div>
+                        <span class="project-number">PROJECT 03</span>
                         <h3>Amazon Project</h3>
-
                         <p>
                             A front-end project inspired by Amazon,
                             focusing on UI layout and product grids.
                         </p>
                     </div>
-
+                    <!-- Replace with your GitHub or live project URL -->
                     <a href="YOUR-AMAZON-LINK"
                        target="_blank"
-                       class="btn">
-                        View Project
-                    </a>
+                       rel="noopener noreferrer"
+                       class="btn">Add Your Project Link</a>
+                </article>
 
-                </div>
-
-
-                <!-- Chandan Portfolio -->
-
-                <div class="project-card">
-
+                <article class="project-card">
                     <div>
+                        <span class="project-number">PROJECT 04</span>
                         <h3>Portfolio Chandan Rawal</h3>
-
                         <p>
                             A responsive personal portfolio website
                             showcasing academic milestones
                             and finance skills.
                         </p>
                     </div>
-
                     <a href="https://dev352009.github.io/chandan09/"
                        target="_blank"
-                       class="btn">
-                        View Project
-                    </a>
+                       rel="noopener noreferrer"
+                       class="btn">View Project</a>
+                </article>
 
-                </div>
-
-
-                <!-- World Travel -->
-
-                <div class="project-card">
-
+                <article class="project-card">
                     <div>
+                        <span class="project-number">PROJECT 05</span>
                         <h3>World Travel</h3>
-
                         <p>
                             A clean and visually appealing
                             travel landing page featuring
                             9 global destinations.
                         </p>
                     </div>
-
                     <a href="https://dev352009.github.io/TravelWorld/"
                        target="_blank"
-                       class="btn">
-                        View Project
-                    </a>
+                       rel="noopener noreferrer"
+                       class="btn">View Project</a>
+                </article>
 
+            </div>
+
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section class="container" id="skills">
+
+            <div class="section-title">
+                <p>WHAT I KNOW</p>
+                <h2>Technical <span>Skills</span></h2>
+            </div>
+
+            <div class="skills-box">
+                <div class="skills-grid">
+                    <span class="skill-card">HTML5</span>
+                    <span class="skill-card">CSS3</span>
+                    <span class="skill-card">C Programming</span>
+                    <span class="skill-card">Java (Basics)</span>
+                    <span class="skill-card">MS Office</span>
+                    <span class="skill-card">RS-CIT</span>
+                    <span class="skill-card">VS Code</span>
+                    <span class="skill-card">GitHub</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== CERTIFICATIONS ===== -->
+        <section class="container" id="certifications">
+
+            <div class="section-title">
+                <p>MY LEARNING JOURNEY</p>
+                <h2>My <span>Certifications</span></h2>
+            </div>
+
+            <div class="cert-list">
+
+                <div class="cert-card">
+                    <h3>Basics of Java Programming</h3>
+                    <p>CodeHelp (Love Babbar) | October 2026</p>
+                </div>
+
+                <div class="cert-card">
+                    <h3>RS-CIT Certification</h3>
+                    <p>RS-CIT</p>
                 </div>
 
             </div>
 
         </section>
 
+        <!-- ===== EDUCATION ===== -->
+        <section class="container" id="education">
 
-        <!-- ===== TECHNICAL SKILLS ===== -->
-
-        <section>
-
-            <h2>Technical Skills</h2>
-
-            <div class="skills-grid">
-
-                <div class="skill-card">HTML5</div>
-
-                <div class="skill-card">CSS3</div>
-
-                <div class="skill-card">C Programming</div>
-
-                <div class="skill-card">Java (Basics)</div>
-
-                <div class="skill-card">MS Office</div>
-
-                <div class="skill-card">RS-CIT</div>
-
-                <div class="skill-card">VS Code</div>
-
-                <div class="skill-card">GitHub</div>
-
+            <div class="section-title">
+                <p>MY ACADEMIC BACKGROUND</p>
+                <h2>My <span>Education</span></h2>
             </div>
 
-        </section>
-
-
-        <!-- ===== CERTIFICATIONS ===== -->
-
-        <section>
-
-            <h2>Certifications</h2>
-
-            <ul>
-
-                <li>
-                    <strong>Basics of Java Programming</strong>
-                    - CodeHelp (Love Babbar) | Oct 2026
-                </li>
-
-                <li>
-                    <strong>RS-CIT Certification</strong>
-                </li>
-
-            </ul>
-
-        </section>
-
-
-        <!-- ===== EDUCATION ===== -->
-
-        <section>
-
-            <h2>Education</h2>
-
             <div class="table-wrapper">
-
                 <table>
-
                     <thead>
-
                         <tr>
                             <th>Qualification</th>
-                            <th>Board</th>
+                            <th>Board / College</th>
                             <th>Year</th>
-                            <th>Percentage</th>
+                            <th>Percentage / Status</th>
                         </tr>
-
                     </thead>
 
                     <tbody>
-
                         <tr>
                             <td>12th (Commerce)</td>
                             <td>RBSE</td>
@@ -588,43 +778,84 @@
                             <td>Present</td>
                             <td>Currently Studying</td>
                         </tr>
-
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>
 
-
         <!-- ===== ACHIEVEMENTS ===== -->
+        <section class="container" id="achievements">
 
-        <section>
+            <div class="section-title">
+                <p>BEYOND TECHNOLOGY</p>
+                <h2>Achievements & <span>Interests</span></h2>
+            </div>
 
-            <h2>Achievements & Interests</h2>
-
-            <p>
-                🏆 <strong>State-Level Volleyball Player:</strong>
-                Represented at the state level, showcasing
-                strong teamwork, leadership and dedication.
-            </p>
+            <div class="achievement-card">
+                <div class="trophy">🏆</div>
+                <h3>State-Level Volleyball Player</h3>
+                <p>
+                    Represented at the state level, showcasing
+                    teamwork, leadership and dedication.
+                </p>
+            </div>
 
         </section>
 
+        <!-- ===== CONTACT ===== -->
+        
+<!-- ===== CONTACT ===== -->
+<section class="container" id="contact">
+
+    <div class="section-title">
+        <p>LET'S CONNECT</p>
+        <h2>Contact <span>Me</span></h2>
+    </div>
+
+    <div class="contact-card">
+
+        <p>
+            Have a project idea or want to connect?
+            Feel free to contact me.
+        </p>
+
+        <!-- Mobile Number -->
+        <p>📱 Mobile Number</p>
+
+        <a class="email-link"
+           href="tel:+919660435881">
+            +919660435881
+        </a>
+
+        <br>
+
+        <!-- Email -->
+        <p>📧 Email Address</p>
+
+        <a class="email-link"
+           href="mailto:kumawatmahesh352009@gmail.com">
+            kumawatmahesh352009@gmail.com
+        </a>
+
+        <br>
+
+        <a href="mailto:kumawatmahesh352009@gmail.com"
+           class="btn">
+            Send Me an Email
+        </a>
 
     </div>
 
+</section>
+
 
     <!-- ===== FOOTER ===== -->
-
     <footer>
-
         <p>
-            © 2026 Mahesh Kumar.
+            © 2026 <span>Mahesh Kumar</span>.
             Built with passion for Front-End Development.
         </p>
-
     </footer>
 
 </body>
